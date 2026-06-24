@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>JavaScript Assignments 9-11</title>
+</head>
+<body>
+    <h1>JavaScript User Input & Conditional Statements</h1>
+
+    <script>
+        // 1. City Welcome
+        var city = prompt("Enter city name:");
+        if (city && city.toLowerCase() === "karachi") {
+            document.write("<p>Welcome to city of lights</p>");
+        }
+
+        // 2. Gender Message
+        var gender = prompt("Enter your gender (male/female):");
+        if (gender && gender.toLowerCase() === "male") {
+            document.write("<p>Good Morning Sir.</p>");
+        } else if (gender && gender.toLowerCase() === "female") {
+            document.write("<p>Good Morning Ma’am.</p>");
+        }
+
+        // 3. Traffic Signal
+        var signalColor = prompt("Enter traffic signal color (Red, Yellow, Green):");
+        document.write("<h2>Traffic Signal Rules</h2>");
+        document.write("<table border='1'>");
+        document.write("<tr><th>Signal color</th><th>Message</th></tr>");
+        document.write("<tr><td>Red</td><td>Must Stop</td></tr>");
+        document.write("<tr><td>Yellow</td><td>Ready to move</td></tr>");
+        document.write("<tr><td>Green</td><td>Move now</td></tr>");
+        document.write("</table>");
+        
+        if (signalColor) {
+            var color = signalColor.toLowerCase();
+            if (color === "red") {
+                alert("Must Stop");
+            } else if (color === "yellow") {
+                alert("Ready to move");
+            } else if (color === "green") {
+                alert("Move now");
+            }
+        }
+
+        // 4. Fuel Check
+        var fuel = parseFloat(prompt("Enter remaining fuel in car (in litres):"));
+        if (fuel < 0.25) {
+            document.write("<p>Please refill the fuel in your car</p>");
+        }
+
+        // 5. Script Checks (Alerts will trigger)
+        var a = 4;
+        if (++a === 5){
+            alert("given condition for variable a is true");
+        }
+        var b = 82;
+        if (b++ === 83){
+            alert("given condition for variable b is true");
+        }
+        var c = 12;
+        if (c++ === 13){ alert("condition 1 is true"); }
+        if (c === 13){ alert("condition 2 is true"); }
+        if (++c < 14){ alert("condition 3 is true"); }
+        if(c === 14){ alert("condition 4 is true"); }
+
+        var materialCost = 20000;
+        var laborCost = 2000;
+        var totalCost = materialCost + laborCost;
+        if (totalCost === laborCost + materialCost){
+            alert("The cost equals");
+        }
+        if (true){ alert("True"); }
+        if (false){ alert("False"); }
+        if("car" < "cat"){ alert("car is smaller than cat"); }
+
+        // 6. Marks Sheet
+        document.write("<h2>Marks Sheet</h2>");
+        var sub1 = parseFloat(prompt("Enter marks for Subject 1:"));
+        var sub2 = parseFloat(prompt("Enter marks for Subject 2:"));
+        var sub3 = parseFloat(prompt("Enter marks for Subject 3:"));
+        var totalMarks = parseFloat(prompt("Enter total marks:"));
+        var marksObtained = sub1 + sub2 + sub3;
+        var percentage = (marksObtained / totalMarks) * 100;
+        var grade, remarks;
+
+        if (percentage >= 80) {
+            grade = "A-one";
+            remarks = "Excellent";
+        } else if (percentage >= 70) {
+            grade = "A";
+            remarks = "Good";
+        } else if (percentage >= 60) {
+            grade = "B";
+            remarks = "You need to improve";
+        } else {
+            grade = "Fail";
+            remarks = "Sorry";
+        }
+
+        document.write("<p>Total marks : " + totalMarks + "</p>");
+        document.write("<p>Marks obtained : " + marksObtained + "</p>");
+        document.write("<p>Percentage : " + percentage.toFixed(2) + "%</p>");
+        document.write("<p>Grade : " + grade + "</p>");
+        document.write("<p>Remarks : " + remarks + "</p>");
+
+        // 7. Guess Game
+        var secretNum = 7;
+        var guess = parseInt(prompt("Guess the secret number (1-10):"));
+        if (guess === secretNum) {
+            alert("Bingo! Correct answer");
+        } else if (guess + 1 === secretNum || guess - 1 === secretNum) {
+            alert("Close enough to the correct answer");
+        }
+
+        // 8. Divisible by 3
+        var num3 = parseInt(prompt("Enter a number to check divisibility by 3:"));
+        if (num3 % 3 === 0) {
+            alert("The number is divisible by 3");
+        }
+
+        // 9. Even or Odd
+        var evenOdd = parseInt(prompt("Enter a number to check if Even or Odd:"));
+        if (evenOdd % 2 === 0) {
+            alert("It is an even number");
+        } else {
+            alert("It is an odd number");
+        }
+
+        // 10. Temperature
+        var temp = parseFloat(prompt("Enter temperature:"));
+        if (temp > 40) {
+            document.write("<p>It is too hot outside.</p>");
+        } else if (temp > 30) {
+            document.write("<p>The Weather today is Normal.</p>");
+        } else if (temp > 20) {
+            document.write("<p>Today’s Weather is cool.</p>");
+        } else if (temp > 10) {
+            document.write("<p>OMG! Today’s weather is so Cool.</p>");
+        }
+
+        // 11. Calculator
+        var val1 = parseFloat(prompt("Calculator: Enter first number:"));
+        var val2 = parseFloat(prompt("Calculator: Enter second number:"));
+        var oper = prompt("Enter operation (+, -, *, /, %):");
+        var result;
+        if (oper === "+") { result = val1 + val2; }
+        else if (oper === "-") { result = val1 - val2; }
+        else if (oper === "*") { result = val1 * val2; }
+        else if (oper === "/") { result = val1 / val2; }
+        else if (oper === "%") { result = val1 % val2; }
+        
+        if (result !== undefined) {
+            document.write("<p>Calculator Result: " + val1 + " " + oper + " " + val2 + " = " + result + "</p>");
+        }
+    </script>
+</body>
+</html>
